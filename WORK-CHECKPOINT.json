@@ -1,15 +1,16 @@
 {
-  "phase01": "user screenshot confirms initial render; interactive recalculation unverified",
-  "phase02": "no verified licensed datasets",
-  "phase03": "causal policy engine and CI committed; execution pending",
-  "phase04": "10 candidate entry rules implemented; verification pending",
-  "phase05": "11 candidate rotation rules including no rotation implemented; verification pending",
-  "phase06": "110 combinations per symbol runner committed",
+  "phase01": "initial public render confirmed by user; recalculation unverified",
+  "phase02": "Yahoo local acquisition code committed; no verified downloads",
+  "phase03": "daily and hourly prototype; hourly tests pending",
+  "phase04": "10 candidate rules",
+  "phase05": "11 candidate rules",
+  "phase06": "daily and hourly 110 combinations per symbol",
+  "phase07": "hindsight benchmark implemented; latest tests pending",
   "real_backtests": 0,
   "next": [
-    "Check CI",
-    "Acquire licensed OHLC",
-    "Verify policy semantics and costs",
-    "Connect real results to dashboard"
+    "Confirm provider permitted use and execute local download",
+    "Validate complete exchange sessions and OHLC aggregation",
+    "Run CI",
+    "Connect private results to dashboard"
   ]
 }
