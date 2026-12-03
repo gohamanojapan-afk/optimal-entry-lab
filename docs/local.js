@@ -38,7 +38,7 @@ function localCompare(bars,start,end){
  return {results,oracle:states.get(1),sessions:w.length};
 }
 if(typeof module!=="undefined")module.exports={parseCSV,localCompare};
-if(typeof document!=="undefined")document.getElementById("localrun").onclick=async()=>{
+if(typeof document!=="undefined"&&document.getElementById("localrun"))document.getElementById("localrun").onclick=async()=>{
  const out=document.getElementById("localout");out.textContent="";
  try{
   const f=document.getElementById("csv").files[0];if(!f)throw Error("CSVを選択してください");
