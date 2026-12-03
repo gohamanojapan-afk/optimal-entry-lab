@@ -1,11 +1,12 @@
 {
-  "phase": "01",
-  "status": "prototype_committed_pending_browser_and_pages_verification",
-  "synthetic_demo": true,
+  "phase01": "source committed; user reports Pages configured; public URL inaccessible to verification tool",
+  "phase02": "data contract committed; zero verified datasets",
+  "phase03": "OHLC prototype and four regression tests committed; tests not executed",
   "real_backtests": 0,
   "next": [
-    "Enable GitHub Pages main /docs",
-    "Verify browser rendering",
-    "Acquire licensed OHLC data"
+    "Verify deployed browser",
+    "Acquire licensed OHLC",
+    "Execute regression tests",
+    "Implement tick rounding and execution cost model"
   ]
 }
