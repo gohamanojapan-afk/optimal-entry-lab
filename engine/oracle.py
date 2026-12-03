@@ -15,7 +15,7 @@ def oracle(bars,max_shares=500,fee=0):
                 if not last and n>q+1: continue
                 if not last and n<q-1: continue
                 delta=n-q
-                price=(b.close if last else b.low if delta>0 else b.high)
+                price=(b.low if delta>0 else b.close if last else b.high)
                 value=cost+delta*100*price+(fee if delta else 0)
                 trade=path+([dict(date=b.date,shares=delta*100,price=price)] if delta else [])
                 if n not in nxt or value<nxt[n][0]: nxt[n]=(value,trade)
