@@ -1,12 +1,13 @@
 {
-  "phase01": "source committed; user reports Pages configured; public URL inaccessible to verification tool",
-  "phase02": "data contract committed; zero verified datasets",
-  "phase03": "OHLC prototype and four regression tests committed; tests not executed",
+  "phase01": "deployment not verified",
+  "phase02": "zero verified datasets",
+  "phase03": "OHLC engine and CSV runner committed; tests pending",
+  "phase04": "E01-E08 implemented, E09-E10 pending; tests pending",
   "real_backtests": 0,
   "next": [
-    "Verify deployed browser",
-    "Acquire licensed OHLC",
-    "Execute regression tests",
-    "Implement tick rounding and execution cost model"
+    "Run tests",
+    "Acquire permitted data",
+    "Implement dynamic entry rules",
+    "Connect results to web"
   ]
 }
