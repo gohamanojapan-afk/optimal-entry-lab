@@ -9,7 +9,7 @@ class Bar:
     low: float
     close: float
 
-def simulate(bars, entry_limit=None, drop=.02, take=.03, max_shares=500, fee=0, rotate=True):
+def simulate(bars, entry_limit=None, drop=.02, take=.03, max_shares=500, fee=0, rotate=True, entry_policy=None, rotation_policy=None, history=()):
     if not bars or max_shares not in (100,200,300,400,500) or not (0<drop<1 and take>0 and fee>=0):
         raise ValueError("invalid parameters")
     if entry_limit is not None and (not isfinite(entry_limit) or entry_limit<=0):
@@ -26,12 +26,19 @@ def simulate(bars, entry_limit=None, drop=.02, take=.03, max_shares=500, fee=0, 
     for i,b in enumerate(bars):
         last=i==len(bars)-1
         if not core:
-            if entry_limit is None or b.low<=entry_limit:
-                trade(b,100,b.open if entry_limit is None else min(b.open,entry_limit)); core=True
+            limit = entry_policy(i, tuple(history)+tuple(bars[:i])) if entry_policy else entry_limit
+            if limit is None or b.low<=limit:
+                trade(b,100,b.open if limit is None else min(b.open,limit)); core=True
             elif last:
                 trade(b,100,b.close); core=True
         elif last:
             if extra: trade(b,-100*len(extra),b.close); extra=[]
+        elif rotate and rotation_policy:
+            side, target = rotation_policy(tuple(history)+tuple(bars[:i]), tuple(extra))
+            if side=='sell' and extra and b.high>=target:
+                trade(b,-100,max(b.open,target)); extra.pop(0)
+            elif side=='buy' and 100*(1+len(extra))<max_shares and b.low<=target:
+                p=min(b.open,target); trade(b,100,p); extra.append(p)
         elif rotate:
             # Sell-only session if extra inventory exists; buy-only otherwise or when no sell limit is touched.
             # To avoid ambiguous order sequencing, choose side before open using prior close.
