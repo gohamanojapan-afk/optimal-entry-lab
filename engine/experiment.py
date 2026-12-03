@@ -1,7 +1,7 @@
 import csv, json, argparse
 from datetime import date
 from engine.simulator import Bar, simulate
-from engine.entry import entry_limit
+from engine.policies import entry_policy, rotation_policy
 
 def load(path):
     with open(path,encoding="utf-8-sig",newline="") as f:
@@ -15,12 +15,12 @@ def experiment(bars,start="2026-06-02",end="2026-06-19"):
     window=[b for b in bars if start<=b.date<=end]
     if not history or not window or window[-1].date!=end: raise ValueError("incomplete window")
     results=[]
-    for i in range(1,9):
+    for i in range(1,11):
         method=f"E{i:02}"
-        limit=entry_limit(method,history,history[-1].close,1 if i==7 else .03)
-        for rotate in (False,True):
-            result=simulate(window,entry_limit=limit,rotate=rotate)
-            results.append(dict(method=method,rotation=rotate,limit=limit,**result))
+        for j in range(11):
+            rotation=f"R{j:02}"
+            result=simulate(window,history=history,entry_policy=entry_policy(method,history,len(window)),rotation_policy=rotation_policy(rotation))
+            results.append(dict(method=method,rotation=rotation,**result))
     return sorted(results,key=lambda r:r["cost"])
 
 if __name__=="__main__":
