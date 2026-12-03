@@ -1,13 +1,15 @@
 {
-  "phase01": "deployment not verified",
-  "phase02": "zero verified datasets",
-  "phase03": "OHLC engine and CSV runner committed; tests pending",
-  "phase04": "E01-E08 implemented, E09-E10 pending; tests pending",
+  "phase01": "user screenshot confirms initial render; interactive recalculation unverified",
+  "phase02": "no verified licensed datasets",
+  "phase03": "causal policy engine and CI committed; execution pending",
+  "phase04": "10 candidate entry rules implemented; verification pending",
+  "phase05": "11 candidate rotation rules including no rotation implemented; verification pending",
+  "phase06": "110 combinations per symbol runner committed",
   "real_backtests": 0,
   "next": [
-    "Run tests",
-    "Acquire permitted data",
-    "Implement dynamic entry rules",
-    "Connect results to web"
+    "Check CI",
+    "Acquire licensed OHLC",
+    "Verify policy semantics and costs",
+    "Connect real results to dashboard"
   ]
 }
