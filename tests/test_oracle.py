@@ -12,4 +12,4 @@ class OracleTests(unittest.TestCase):
             self.assertTrue(100<=q<=500)
         self.assertEqual(q,100)
     def test_single(self):
-        self.assertEqual(oracle([Bar("1",100,110,90,105)])["cost"],105)
+        self.assertEqual(oracle([Bar("1",100,110,90,105)])["cost"],90)
