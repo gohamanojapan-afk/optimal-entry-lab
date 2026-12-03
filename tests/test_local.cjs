@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict");
+const {parseCSV,localCompare}=require("../docs/local.js");
+const dates=Array.from({length:24},(_,i)=>"2026-05-"+String(i+1).padStart(2,"0"));
+const csv="date,open,high,low,close,volume\n"+dates.map((d,i)=>[d,100,110,90,100,1000].join(",")).join("\n");
+const b=parseCSV(csv),r=localCompare(b,dates[20],dates[23]);
+assert.equal(r.results[0].cost,100);
+assert.equal(r.results[1].cost,90);
+assert.equal(r.oracle,70);
+assert.throws(()=>parseCSV(csv.replace("100,110,90","100,80,90")));
+assert.throws(()=>localCompare(b,dates[10],dates[23]));
+console.log("Local CSV regression tests passed");
