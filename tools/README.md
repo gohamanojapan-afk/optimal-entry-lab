@@ -1,0 +1,3 @@
+# Local research
+
+Check Yahoo terms before automated access. Do not publish or upload downloaded data or derived results without permission. Use a directory outside the repository. Install yfinance with `python -m pip install yfinance`. Run `python -m tools.fetch_yahoo --out ../oel-private --confirm-permitted-use`. Inspect manifest, verify exchange calendar and subsequent corporate actions against independent source before running `python -m tools.run_local_research ../oel-private`. Daily research only; hourly acquisition is experimental and hourly engine is not implemented. The Yahoo OHLC may be split-adjusted even with auto_adjust=False. No live download has been verified.
